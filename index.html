@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Нейрофизиологический мониторинг | Биоквантум | Кванториум</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F5F7FC;
+            color: #1A2C3E;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 3rem 0;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1E4A6B, #3A7BD5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1E4A6B;
+            border-left: 5px solid #3A7BD5;
+            padding-left: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2C5F8A;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #E8F0FE, #D4E4FC);
+            padding: 3rem 0 2rem;
+            border-radius: 0 0 2rem 2rem;
+        }
+
+        .hero-badge {
+            background: #3A7BD5;
+            color: white;
+            padding: 0.2rem 1rem;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #3A7BD5;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.2rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #E2E8F0;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(58, 123, 213, 0.1);
+            border-color: #3A7BD5;
+        }
+
+        .age-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .age-card {
+            background: #F0F4FA;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            text-align: center;
+            border-left: 4px solid #3A7BD5;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .age-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1E4A6B;
+        }
+
+        .age-img {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            border-radius: 0.8rem;
+            margin-top: 0.8rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: #E2E8F0;
+            object-fit: cover;
+            aspect-ratio: 4 / 3;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            padding: 0.8rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        th {
+            background: #3A7BD5;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #F8FAFE;
+        }
+
+        .protocol-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .step {
+            background: #E8F0FE;
+            border-radius: 1rem;
+            padding: 1rem;
+            flex: 1;
+            min-width: 140px;
+            text-align: center;
+            font-weight: 600;
+            border-top: 3px solid #3A7BD5;
+        }
+
+        .result-highlight {
+            background: linear-gradient(135deg, #E8F0FE, #D4E4FC);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .big-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #3A7BD5;
+        }
+
+        .section-img {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            border-radius: 1rem;
+            margin: 1rem 0;
+            object-fit: contain;
+            aspect-ratio: 16 / 6;
+        }
+
+        .stages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .stage-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid #E2E8F0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stage-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 0.8rem;
+            margin-top: 0.8rem;
+            background: #F0F4FA;
+            object-fit: cover;
+            aspect-ratio: 4 / 3;
+        }
+
+        .footer {
+            background: #1E2A3E;
+            color: #A0B8D4;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 700px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            section {
+                padding: 2rem 0;
+            }
+
+            .container {
+                padding: 0 16px;
+            }
+
+            .card-grid {
+                gap: 1rem;
+            }
+
+            .age-grid {
+                gap: 1rem;
+            }
+
+            .protocol-steps .step {
+                font-size: 0.75rem;
+                padding: 0.6rem;
+                min-width: 100px;
+            }
+
+            .big-number {
+                font-size: 2.2rem;
+            }
+
+            .section-img {
+                aspect-ratio: 16 / 9;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-grid {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .stat-card {
+                width: 100%;
+            }
+
+            .step {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <div class="hero-badge">🧠 БИОКВАНТУМ | НЕЙРОТЕХНОЛОГИИ</div>
+                    <h1>Нейрофизиологический мониторинг<br>функционального состояния обучающихся</h1>
+                    <p style="font-size: 1.1rem; margin-top: 0.8rem; color: #2C5F8A;">Инструмент объективизации
+                        личностно-ориентированного образования</p>
+                    <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                        <span
+                            style="background: white; padding: 0.3rem 1rem; border-radius: 60px; font-size: 0.8rem;">📊
+                            ЭЭГ-мониторинг</span>
+                        <span
+                            style="background: white; padding: 0.3rem 1rem; border-radius: 60px; font-size: 0.8rem;">🎯
+                            Персонализация обучения</span>
+                        <span style="background: white; padding: 0.3rem 1rem; border-radius: 60px; font-size: 0.8rem;">⚡
+                            Альфа/Бета-ритмы</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">85%</div>
+                    <div>участников показали<br>достоверный прогресс</div>
+                    <hr style="margin: 0.5rem 0;">
+                    <div class="stat-number">40</div>
+                    <div>обучающихся<br>2,5,8,10 классы</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Автор и руководитель -->
+        <section>
+            <h2>👩‍🔬 Автор и научный руководитель</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Дикань Лидия Дмитриевна</h3>
+                    <p>ГБУДО «ЦМИНК «КВАНТОРИУМ», направление «Биоквантум»</p>
+                    <p>Разработка и апробация авторской методики нейрофизиологического мониторинга</p>
+                </div>
+                <div class="card">
+                    <h3>Научный руководитель</h3>
+                    <p><strong>Левина Наталья Витальевна</strong></p>
+                    <p>педагог ГБУДО «ЦМИНК «КВАНТОРИУМ»</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Актуальность + фото img/1.jpeg -->
+        <section>
+            <h2>📌 Актуальность проекта</h2>
+            <div class="card-grid">
+                <div class="card">📈 <strong>Рост интереса к персонализации образования</strong><br>Современные
+                    требования к индивидуальному подходу в обучении</div>
+                <div class="card">🔬 <strong>Необходимость научного обоснования методик</strong><br>Объективные данные
+                    вместо интуитивных подходов</div>
+                <div class="card">💡 <strong>Инновации в образовательной сфере</strong><br>Внедрение нейротехнологий в
+                    учебный процесс</div>
+                <div class="card">🤝 <strong>Социальная значимость</strong><br>Помощь детям с разными когнитивными
+                    профилями</div>
+            </div>
+            <img src="img/1.jpeg" alt="Актуальность нейрофизиологического мониторинга" class="section-img"
+                onerror="this.src='https://placehold.co/1200x300?text=Актуальность+img/1.jpeg'">
+        </section>
+
+        <!-- Цель и гипотеза -->
+        <section>
+            <h2>🎯 Цель и гипотеза</h2>
+            <div class="card">
+                <p style="font-size: 1.1rem; font-weight: 600;">Разработать и апробировать методику персонализированного
+                    развития ВПФ учащихся, основанную на объективном мониторинге биоэлектрической активности мозга с
+                    помощью доступных нейротехнологий</p>
+            </div>
+            <div class="card" style="margin-top: 1rem; background: #E8F0FE;">
+                <h3>🔬 Гипотеза</h3>
+                <p>Предполагается, что использование доступных нейротехнологий для мониторинга индекса alpha/beta
+                    позволит объективно определять текущий когнитивный профиль ученика и подбирать адресные методы
+                    вмешательства (активизация или релаксация). Это приведет к статистически значимому улучшению
+                    показателей внимания, памяти и мышления по сравнению с традиционными методами обучения без обратной
+                    связи.</p>
+            </div>
+        </section>
+
+        <!-- Задачи -->
+        <section>
+            <h2>📋 Задачи проекта</h2>
+            <div class="card-grid">
+                <div class="card">1. Теоретический анализ взаимосвязи ЭЭГ-ритмов (альфа и бета) с процессами внимания,
+                    памяти, восприятия и мышления</div>
+                <div class="card">2. Описание технических параметров комплекса BiTronics Lab и обоснование использования
+                    БПФ</div>
+                <div class="card">3. Разработка двухэтапного диагностического протокола (замер фоновых ритмов +
+                    когнитивные пробы)</div>
+                <div class="card">4. Создание алгоритма интерпретации данных на основе индекса alpha/beta</div>
+                <div class="card">5. Экспериментальная апробация с участием 40 обучающихся (2,5,8,10 классы)</div>
+                <div class="card">6. Сравнительный анализ Pre-test и Post-test по количественным и качественным
+                    показателям</div>
+            </div>
+        </section>
+
+        <!-- Этапы исследования (3 фото: img/2.jpeg, img/3.jpeg, img/4.jpeg) -->
+        <section>
+            <h2>📅 Этапы исследования</h2>
+            <div class="stages-grid">
+                <div class="stage-card">
+                    <strong>🔬 Анализ литературы</strong>
+                    <img src="img/2.jpeg" alt="Анализ литературы"
+                        onerror="this.src='https://placehold.co/400x300?text=img/2.jpeg'">
+                </div>
+                <div class="stage-card">
+                    <strong>⚙️ Изучение прибора исследования</strong>
+                    <img src="img/3.jpeg" alt="Изучение прибора BiTronics Lab"
+                        onerror="this.src='https://placehold.co/400x300?text=img/3.jpeg'">
+                </div>
+                <div class="stage-card">
+                    <strong>📝 Апробация и анализ результатов</strong>
+                    <img src="img/4.jpeg" alt="Апробация методики"
+                        onerror="this.src='https://placehold.co/400x300?text=img/4.jpeg'">
+                </div>
+            </div>
+            <div class="card" style="margin-top: 0.5rem;">
+                <p>Также в рамках исследования: составление методического пособия и анализ полученных данных.</p>
+            </div>
+        </section>
+
+        <!-- Материалы и методы -->
+        <section>
+            <h2>🧪 Материалы и методы</h2>
+            <div class="card">
+                <h3>Аппаратное обеспечение</h3>
+                <p>• датчик ЭЭГ BiTronics Lab • программа BiTronics Studio • библиотеки Arduino (TimerOne и FFT)</p>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Показатель</th>
+                            <th>Симптомы</th>
+                            <th>Рекомендации</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Низкий альфа-ритм</strong></td>
+                            <td>ментальная пассивность</td>
+                            <td>динамические задания, игровые форматы</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Высокий бета-ритм</strong></td>
+                            <td>когнитивный стресс</td>
+                            <td>сенсорная разгрузка, снижение темпа работы</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ВПФ</th>
+                            <th>Методики</th>
+                            <th>Приложения</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Восприятие</td>
+                            <td>Зашумленные фигуры, Фигура и фон</td>
+                            <td>2-3</td>
+                        </tr>
+                        <tr>
+                            <td>Внимание</td>
+                            <td>Корректурные пробы, Таблицы Шульте</td>
+                            <td>4-5</td>
+                        </tr>
+                        <tr>
+                            <td>Память</td>
+                            <td>Метод «10 слов», Запоминание картинок</td>
+                            <td>6-7</td>
+                        </tr>
+                        <tr>
+                            <td>Мышление</td>
+                            <td>Сборка разрезных картинок, Матрицы Равена</td>
+                            <td>8-9</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Протокол диагностики -->
+        <section>
+            <h2>📋 Протокол диагностики (Pre-test → Post-test)</h2>
+            <div class="protocol-steps">
+                <div class="step">🔧 Подготовка и настройка оборудования</div>
+                <div class="step">📊 Pre-Test по 4 ВПФ</div>
+                <div class="step">📈 Интерпретация (индекс α/β)</div>
+                <div class="step">🎯 Подбор упражнений</div>
+                <div class="step">🔄 Post-Test через 4-6 занятий</div>
+            </div>
+            <div class="card">
+                <h3>Критерии эффективности</h3>
+                <ul style="margin-left: 1.5rem;">
+                    <li>Восприятие: снижение мощности альфа-ритма на ≥ 10%</li>
+                    <li>Внимание: рост мощности бета-ритма на ≥ 15%</li>
+                    <li>Память: снижение альфа при запоминании ≥ 12%</li>
+                    <li>Мышление: снижение вариабельности ритмов ≥ 10%</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Результаты по возрастным группам (каждая группа + своё фото) -->
+        <section>
+            <h2>📊 Результаты апробации по возрастным группам</h2>
+            <div class="age-grid">
+                <div class="age-card">
+                    <div class="age-title">2 класс</div>
+                    <div>8-9 лет, 10 человек</div>
+                    <p style="margin-top: 0.5rem;">✅ Наибольший прогресс в восприятии и внимании (9 из 10)</p>
+                    <p>⚠️ Сложность тренировки памяти и мышления</p>
+                    <img src="img/5.jpeg" alt="2 класс результаты" class="age-img"
+                        onerror="this.src='https://placehold.co/400x300?text=2+класс+img/5.jpeg'">
+                </div>
+                <div class="age-card">
+                    <div class="age-title">5 класс</div>
+                    <div>10-11 лет, 10 человек</div>
+                    <p style="margin-top: 0.5rem;">✅ Улучшение по всем ВПФ, особенно в памяти (8 из 10)</p>
+                    <p>✅ Высокая вовлечённость в коррекционные задания</p>
+                    <img src="img/8.jpeg" alt="5 класс результаты" class="age-img"
+                        onerror="this.src='https://placehold.co/400x300?text=5+класс+img/8.jpeg'">
+                </div>
+                <div class="age-card">
+                    <div class="age-title">8 класс</div>
+                    <div>13-14 лет, 10 человек</div>
+                    <p style="margin-top: 0.5rem;">✅ У 6 подростков снижение когнитивного стресса</p>
+                    <p>✅ Интерес к своему прогрессу</p>
+                    <img src="img/9.jpeg" alt="8 класс результаты" class="age-img"
+                        onerror="this.src='https://placehold.co/400x300?text=8+класс+img/9.jpeg'">
+                </div>
+                <div class="age-card">
+                    <div class="age-title">10 класс</div>
+                    <div>15-16 лет, 10 человек</div>
+                    <p style="margin-top: 0.5rem;">✅ Динамика в внимании и регуляции (8 из 10)</p>
+                    <p>✅ Способность к осознанной самокоррекции</p>
+                    <img src="img/11.jpeg" alt="10 класс результаты" class="age-img"
+                        onerror="this.src='https://placehold.co/400x300?text=10+класс+img/11.jpeg'">
+                </div>
+            </div>
+        </section>
+
+        <!-- Общие результаты апробации + фото img/9.jpeg -->
+        <section>
+            <h2>📈 Общие результаты апробации</h2>
+            <div class="result-highlight">
+                <div class="big-number">34 / 40</div>
+                <p style="font-size: 1.2rem; font-weight: 600;">участников (85%) показали достоверный прогресс хотя бы
+                    по одной ВПФ</p>
+                <p style="margin-top: 0.5rem;">Весь цикл успешно реализован исследователем самостоятельно в четырёх
+                    разных возрастных группах — методическое пособие готово к применению в образовательной практике</p>
+            </div>
+            <img src="img/10.jpeg" alt="Результаты апробации" class="section-img"
+                onerror="this.src='https://placehold.co/1200x300?text=Результаты+апробации+img/10.jpeg'">
+        </section>
+
+        <!-- Заключение + фото img/10.jpeg -->
+        <section>
+            <h2>✅ Заключение</h2>
+            <div class="card-grid">
+                <div class="card"><strong>📌 Гипотеза подтверждена</strong><br>Методика эффективна на 85% (прогресс у 34
+                    из 40 участников)</div>
+                <div class="card"><strong>🔬 Объективность доказана</strong><br>Индекс alpha/beta надежно разделяет
+                    состояния «ментальной пассивности» и «когнитивного стресса»</div>
+                <div class="card"><strong>🎓 Возрастная специфика</strong><br>Младшие школьники лучше реагируют на
+                    коррекцию восприятия, старшеклассники — на тренировку саморегуляции</div>
+            </div>
+            <img src="img/7.jpeg" alt="Заключение и перспективы" class="section-img"
+                onerror="this.src='https://placehold.co/1200x300?text=Заключение+img/7.jpeg'">
+            <div class="card"
+                style="margin-top: 1rem; background: linear-gradient(135deg, #1E4A6B, #2C5F8A); color: white;">
+                <p style="font-size: 1.2rem; font-weight: 600;">💡 Главный вывод</p>
+                <p>Нейротехнологии превращают обучение из интуитивного процесса в высокоточную систему развития
+                    личности, основанную на объективных данных о работе мозга</p>
+            </div>
+        </section>
+
+        <!-- Перспективы развития -->
+        <section>
+            <h2>🚀 Перспективы развития</h2>
+            <div class="card-grid">
+                <div class="card">1. Создание ПО для автоматического подбора упражнений в реальном времени</div>
+                <div class="card">2. Внедрение системы как инструмента экспресс-мониторинга перед экзаменами в массовых
+                    школах</div>
+                <div class="card">3. Расширение анализа за счет эмоциональных маркеров (тета-ритм)</div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>ГБУДО «ЦМИНК «КВАНТОРИУМ» | Направление «Биоквантум»</p>
+            <p>Работу выполнила: Дикань Лидия Дмитриевна | Научный руководитель: Левина Наталья Витальевна</p>
+           
+        </div>
+    </footer>
+</body>
+
+</html>
